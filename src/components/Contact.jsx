@@ -1,7 +1,43 @@
+import { useState } from 'react'
 import { contact } from '../data/content.js'
 import StatusTag from './StatusTag.jsx'
 
+function encode(data) {
+  return Object.keys(data)
+    .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`)
+    .join('&')
+}
+
 export default function Contact() {
+  const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent' | 'error'
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    const form = e.target
+    const data = Object.fromEntries(new FormData(form).entries())
+
+    setStatus('sending')
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: encode(data),
+    })
+      .then(() => setStatus('sent'))
+      .catch(() => setStatus('error'))
+  }
+
+  if (status === 'sent') {
+    return (
+      <section id="contact" className="section section-contact">
+        <div className="section-inner section-inner-form section-head-center">
+          <div className="eyebrow">CONTACT</div>
+          <h2 className="h2">お問い合わせ</h2>
+          <p className="lead">送信しました。担当者よりご連絡いたしますので、少々お待ちください。</p>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section id="contact" className="section section-contact">
       <div className="section-inner section-inner-form section-head-center">
@@ -11,36 +47,51 @@ export default function Contact() {
         <p className="lead">{contact.text}</p>
       </div>
 
-      <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+      <form
+        className="contact-form"
+        name="contact"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        onSubmit={handleSubmit}
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden>
+          <label>
+            Don&apos;t fill this out: <input name="bot-field" />
+          </label>
+        </p>
+
         <div className="form-field">
-          <label>お名前</label>
-          <input type="text" disabled />
+          <label htmlFor="name">お名前</label>
+          <input type="text" id="name" name="name" required />
         </div>
         <div className="form-field">
-          <label>メールアドレス</label>
-          <input type="email" disabled />
+          <label htmlFor="email">メールアドレス</label>
+          <input type="email" id="email" name="email" required />
         </div>
         <div className="form-field">
-          <label>電話番号（任意）</label>
-          <input type="tel" disabled />
+          <label htmlFor="phone">電話番号（任意）</label>
+          <input type="tel" id="phone" name="phone" />
         </div>
         <div className="form-field">
-          <label>お問い合わせ種別</label>
-          <select disabled>
-            <option>ご利用相談 ／ 採用について ／ その他</option>
+          <label htmlFor="inquiry-type">お問い合わせ種別</label>
+          <select id="inquiry-type" name="inquiry-type" defaultValue="ご利用相談">
+            <option>ご利用相談</option>
+            <option>採用について</option>
+            <option>その他</option>
           </select>
         </div>
         <div className="form-field">
-          <label>メッセージ</label>
-          <textarea rows={5} disabled />
+          <label htmlFor="message">メッセージ</label>
+          <textarea id="message" name="message" rows={5} required />
         </div>
-        <button type="submit" className="btn btn-full" disabled>
-          送信する
+        <button type="submit" className="btn btn-full" disabled={status === 'sending'}>
+          {status === 'sending' ? '送信中…' : '送信する'}
         </button>
+        {status === 'error' && (
+          <div className="contact-note">送信に失敗しました。お手数ですが電話にてご連絡ください。</div>
+        )}
       </form>
-      <div className="contact-note">
-        ※このフォームはイメージです。実装時はGoogleフォーム埋め込み（見た目が合わなければNetlify Forms）に置き換えます
-      </div>
     </section>
   )
 }

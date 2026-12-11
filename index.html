@@ -14,5 +14,20 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Netlify Formsのビルド時検出用（実際の表示・送信はContact.jsxのフォームから行う） -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <select name="inquiry-type">
+        <option>ご利用相談</option>
+        <option>採用について</option>
+        <option>その他</option>
+      </select>
+      <textarea name="message"></textarea>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+    </form>
   </body>
 </html>
