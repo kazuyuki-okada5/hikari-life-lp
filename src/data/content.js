@@ -30,6 +30,7 @@ export const hero = {
     size: '推奨サイズ：1920×1080px以上（横長・背景として敷きます）',
   },
   eyebrow: 'HOME-VISIT NURSING',
+  openingNotice: '2027.4.1 OPEN予定',
   heading: {
     tag: '文字1',
     status: 'final',

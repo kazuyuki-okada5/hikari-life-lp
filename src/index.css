@@ -301,7 +301,7 @@ a:hover {
   min-height: 560px;
   display: flex;
   align-items: center;
-  padding: 130px 64px 140px;
+  padding: 20px 64px 140px;
 }
 
 .hero-bg-gradient {
@@ -370,6 +370,36 @@ a:hover {
   font-weight: 700;
   margin: 0;
   color: var(--color-heading);
+}
+
+.opening-badge {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: -16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(91, 131, 72, 0.3);
+  animation: opening-badge-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes opening-badge-pulse {
+  0%,
+  100% {
+    box-shadow: 0 6px 16px rgba(91, 131, 72, 0.3);
+  }
+  50% {
+    box-shadow: 0 6px 20px rgba(91, 131, 72, 0.55);
+  }
 }
 
 .hero-ctas {

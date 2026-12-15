@@ -1,6 +1,10 @@
 import { hero } from '../data/content.js'
 import StatusTag from './StatusTag.jsx'
 
+const headingBreakPoint = hero.heading.text.indexOf('訪問')
+const headingLine1 = hero.heading.text.slice(0, headingBreakPoint)
+const headingLine2 = '　　' + hero.heading.text.slice(headingBreakPoint)
+
 export default function Hero({ onNavigate }) {
   return (
     <section id="about" className="hero">
@@ -20,9 +24,20 @@ export default function Hero({ onNavigate }) {
         </div>
 
         <div className="hero-content">
+          <div className="opening-badge">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+              <path d="M3.5 9.5h17M8 3v4M16 3v4" />
+            </svg>
+            {hero.openingNotice}
+          </div>
           <div className="eyebrow">{hero.eyebrow}</div>
           <StatusTag tag={hero.heading.tag} status={hero.heading.status} />
-          <h1 className="hero-heading">{hero.heading.text}</h1>
+          <h1 className="hero-heading">
+            {headingLine1}
+            <br />
+            {headingLine2}
+          </h1>
           <StatusTag tag={hero.lead.tag} status={hero.lead.status} />
           <p className="lead">
             {hero.lead.paragraphs.map((p, i) => (
