@@ -143,7 +143,7 @@ export const notice = {
 }
 
 export const access = {
-  address: '〒379-0125　群馬県安中市中野谷2289',
+  address: '〒379-0125　群馬県安中市中野谷2290-1',
   tel: '［電話番号を入力］',
   telHref: 'tel:0000000000',
   hours: '営業時間：9:00〜17:00（仮）',
