@@ -1,5 +1,4 @@
 import { philosophy } from '../data/content.js'
-import StatusTag from './StatusTag.jsx'
 import PhotoPlaceholder from './PhotoPlaceholder.jsx'
 
 export default function Philosophy() {
@@ -12,7 +11,6 @@ export default function Philosophy() {
         <div className="two-col-text">
           <div className="eyebrow">PHILOSOPHY</div>
           <h2 className="h2">会社理念</h2>
-          <StatusTag tag={philosophy.tag} status={philosophy.status} />
           <p className="tagline">{philosophy.tagline}</p>
           <p className="lead">
             {philosophy.paragraphs.map((p, i) => (

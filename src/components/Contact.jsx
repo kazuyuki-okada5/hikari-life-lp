@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { contact } from '../data/content.js'
-import StatusTag from './StatusTag.jsx'
 
 function encode(data) {
   return Object.keys(data)
@@ -43,7 +42,6 @@ export default function Contact() {
       <div className="section-inner section-inner-form section-head-center">
         <div className="eyebrow">CONTACT</div>
         <h2 className="h2">お問い合わせ</h2>
-        <StatusTag tag={contact.tag} status={contact.status} />
         <p className="lead">{contact.text}</p>
       </div>
 
@@ -62,11 +60,12 @@ export default function Contact() {
         </p>
 
         <div className="form-field">
-          <label htmlFor="name">お名前</label>
+          <label htmlFor="name">お名前（必須）</label>
+          <p className="form-field-note">※医療・介護関係者の方は、事業所名もご記入いただけますと幸いです。</p>
           <input type="text" id="name" name="name" required />
         </div>
         <div className="form-field">
-          <label htmlFor="email">メールアドレス</label>
+          <label htmlFor="email">メールアドレス（必須）</label>
           <input type="email" id="email" name="email" required />
         </div>
         <div className="form-field">
@@ -77,12 +76,12 @@ export default function Contact() {
           <label htmlFor="inquiry-type">お問い合わせ種別</label>
           <select id="inquiry-type" name="inquiry-type" defaultValue="ご利用相談">
             <option>ご利用相談</option>
-            <option>採用について</option>
-            <option>その他</option>
+            <option>新規紹介・連携について（医療・介護関係者さま）</option>
+            <option>その他のお問い合わせ</option>
           </select>
         </div>
         <div className="form-field">
-          <label htmlFor="message">メッセージ</label>
+          <label htmlFor="message">メッセージ（必須）</label>
           <textarea id="message" name="message" rows={5} required />
         </div>
         <button type="submit" className="btn btn-full" disabled={status === 'sending'}>
@@ -92,6 +91,11 @@ export default function Contact() {
           <div className="contact-note">送信に失敗しました。お手数ですが電話にてご連絡ください。</div>
         )}
       </form>
+
+      <div className="contact-note">
+        <p>※通常、2営業日以内にご返信いたします。お急ぎの場合は、お電話にてご連絡ください。</p>
+        <p>お預かりした個人情報は、お問い合わせの回答・ご連絡以外の目的には使用いたしません。</p>
+      </div>
     </section>
   )
 }

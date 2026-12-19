@@ -1,5 +1,4 @@
 import { hero } from '../data/content.js'
-import StatusTag from './StatusTag.jsx'
 
 const headingBreakPoint = hero.heading.text.indexOf('訪問')
 const headingLine1 = hero.heading.text.slice(0, headingBreakPoint)
@@ -32,13 +31,11 @@ export default function Hero({ onNavigate }) {
             {hero.openingNotice}
           </div>
           <div className="eyebrow">{hero.eyebrow}</div>
-          <StatusTag tag={hero.heading.tag} status={hero.heading.status} />
           <h1 className="hero-heading">
             {headingLine1}
             <br />
             {headingLine2}
           </h1>
-          <StatusTag tag={hero.lead.tag} status={hero.lead.status} />
           <p className="lead">
             {hero.lead.paragraphs.map((p, i) => (
               <span key={i}>

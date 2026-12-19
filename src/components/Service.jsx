@@ -10,7 +10,6 @@ export default function Service() {
         <div className="section-head section-head-center">
           <div className="eyebrow">SERVICE</div>
           <h2 className="h2">サービス内容</h2>
-          <StatusTag tag={service.intro.tag} status={service.intro.status} />
           <p className="lead lead-narrow">{service.intro.text}</p>
         </div>
 

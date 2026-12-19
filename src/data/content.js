@@ -203,5 +203,5 @@ export const access = {
 export const contact = {
   tag: '文字11',
   status: 'pending',
-  text: 'ご利用のご相談・採用に関するお問い合わせなど、お気軽にどうぞ。',
+  text: 'ご利用に関するご相談など、お気軽にお問い合わせください。',
 }

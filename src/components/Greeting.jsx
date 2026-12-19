@@ -1,5 +1,4 @@
 import { greeting, brand } from '../data/content.js'
-import StatusTag from './StatusTag.jsx'
 import PhotoPlaceholder from './PhotoPlaceholder.jsx'
 
 export default function Greeting() {
@@ -9,10 +8,9 @@ export default function Greeting() {
         <div className="eyebrow">GREETING</div>
         <h2 className="h2">代表あいさつ</h2>
         <p className="tagline">{greeting.subheading}</p>
-        <StatusTag tag={greeting.tag} status={greeting.status} />
       </div>
 
-      <div className="section-inner two-col two-col-start">
+      <div className="section-inner two-col two-col-start" style={{ marginTop: '64px' }}>
         <div className="two-col-photo two-col-photo-fixed">
           <PhotoPlaceholder note={greeting.photo4.note} size={greeting.photo4.size} className="photo-placeholder-round" />
         </div>
