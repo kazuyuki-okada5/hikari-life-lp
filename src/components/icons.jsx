@@ -4,10 +4,14 @@ export const SERVICE_ICONS = {
   vitals: (
     <path d="M3 12h4l2 5 4-10 2 5h6" />
   ),
-  rehab: (
+  injection: (
     <>
-      <circle cx="12" cy="5" r="2" />
-      <path d="M12 7v5l-4 7M12 12l4 7M8 11l4 1 4-1" />
+      <path d="m18 2 4 4" />
+      <path d="m17 7 3-3" />
+      <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" />
+      <path d="m9 11 4 4" />
+      <path d="m5 19-3 3" />
+      <path d="m14 4 6 6" />
     </>
   ),
   medication: (

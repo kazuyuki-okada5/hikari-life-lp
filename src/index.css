@@ -97,6 +97,8 @@ a:hover {
   font-size: 19px;
   line-height: 1.7;
   margin-top: 8px;
+  margin-right: 24px;
+  text-align: right;
 }
 
 .txtag {
@@ -433,6 +435,17 @@ a:hover {
   gap: 18px;
 }
 
+.medical-partners-facts {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--color-bg);
+  border-radius: 14px;
+  padding: 22px 26px;
+  text-align: left;
+}
+
 .section-inner-form {
   max-width: 640px;
   margin: 0 auto;
@@ -448,6 +461,11 @@ a:hover {
 .section-head-center {
   text-align: center;
   align-items: center;
+}
+
+.section-text-left {
+  align-self: stretch;
+  text-align: left;
 }
 
 .two-col {

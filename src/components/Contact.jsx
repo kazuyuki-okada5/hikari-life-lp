@@ -28,7 +28,7 @@ export default function Contact() {
 
   if (status === 'sent') {
     return (
-      <section id="contact" className="section section-contact">
+      <section id="contact" className="section section-white section-contact">
         <div className="section-inner section-inner-form section-head-center">
           <div className="eyebrow">CONTACT</div>
           <h2 className="h2">お問い合わせ</h2>
@@ -39,7 +39,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="section section-contact">
+    <section id="contact" className="section section-white section-contact">
       <div className="section-inner section-inner-form section-head-center">
         <div className="eyebrow">CONTACT</div>
         <h2 className="h2">お問い合わせ</h2>

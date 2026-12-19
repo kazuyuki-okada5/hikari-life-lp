@@ -5,7 +5,7 @@ const mapQuery = access.address.replace(/^〒[\d-]+\s*/, '')
 
 export default function Access() {
   return (
-    <section id="access" className="section section-white">
+    <section id="access" className="section">
       <div className="section-inner two-col two-col-stretch">
         <div className="two-col-text">
           <div className="eyebrow">ACCESS</div>
@@ -29,18 +29,28 @@ export default function Access() {
 
             <div className="access-row">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B8348" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="8.5" />
-                <path d="M12 7v5l3.5 2" />
+                <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+                <path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5" />
               </svg>
-              <div className="lead">{access.hours}</div>
+              <div className="lead">FAX：{access.fax}</div>
             </div>
 
             <div className="access-row">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B8348" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
-                <path d="M3.5 9.5h17M8 3v4M16 3v4" />
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7v5l3.5 2" />
               </svg>
-              <div className="lead">{access.closedDays}</div>
+              <div>
+                <div className="lead">
+                  {access.hours.map((line, i) => (
+                    <span key={i}>
+                      {line}
+                      {i < access.hours.length - 1 && <br />}
+                    </span>
+                  ))}
+                </div>
+                <div className="lead access-note">{access.hoursNote}</div>
+              </div>
             </div>
 
             <div className="access-row">
@@ -48,10 +58,18 @@ export default function Access() {
                 <path d="M9 3 3.5 5v15L9 18l6 2 5.5-2V3L15 5 9 3z" />
                 <path d="M9 3v15M15 5v15" />
               </svg>
-              <div className="lead">{access.area}</div>
+              <div>
+                <div className="lead">{access.area}</div>
+                <div className="lead access-note">
+                  {access.areaNote.map((line, i) => (
+                    <span key={i}>
+                      {line}
+                      {i < access.areaNote.length - 1 && <br />}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-
-            <div className="lead access-note">{access.note}</div>
           </div>
 
           <PhotoPlaceholder note={access.photo5.note} size={access.photo5.size} className="photo-placeholder-4x3" style={{ marginTop: '8px' }} />
