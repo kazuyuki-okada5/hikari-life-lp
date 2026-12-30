@@ -30,7 +30,7 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: var(--color-bg);
+  background: #ffffff;
   color: var(--color-text);
   overflow-x: hidden;
 }
@@ -52,6 +52,7 @@ a:hover {
   max-width: 1280px;
   margin: 0 auto;
   min-height: 100vh;
+  background: var(--color-bg);
   border-left: 1px solid var(--color-border);
   border-right: 1px solid var(--color-border);
 }
@@ -301,6 +302,7 @@ a:hover {
 /* ===== Hero ===== */
 .hero {
   position: relative;
+  z-index: 0;
   overflow: hidden;
   min-height: 560px;
   display: flex;
@@ -308,10 +310,19 @@ a:hover {
   padding: 20px 64px 140px;
 }
 
+.hero-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
 .hero-bg-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #eaf3dc 0%, #f3ecd9 55%, #f6e4e0 100%);
+  background: linear-gradient(135deg, rgba(234, 243, 220, 0.35) 0%, rgba(243, 236, 217, 0.25) 55%, rgba(246, 228, 224, 0.25) 100%);
   z-index: 0;
 }
 
@@ -326,31 +337,6 @@ a:hover {
     rgba(244, 249, 234, 0) 100%
   );
   z-index: 1;
-}
-
-.hero-photo-chip {
-  position: absolute;
-  right: 0;
-  bottom: 28px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.85);
-  padding: 10px 16px;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(91, 131, 72, 0.12);
-}
-
-.hero-photo-chip-title {
-  font-weight: 700;
-  font-size: 13.5px;
-  color: var(--color-text);
-}
-
-.hero-photo-chip-size {
-  font-size: 12px;
-  color: #767676;
 }
 
 .hero-inner {
@@ -419,7 +405,14 @@ a:hover {
 }
 
 .section-white {
-  background: #ffffff;
+  background: #fefdfa;
+}
+
+.section-divider-accent {
+  max-width: 1200px;
+  height: 1.5px;
+  margin: -88px auto 48px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-accent) 50%, transparent 100%);
 }
 
 .section-inner {
@@ -508,6 +501,7 @@ a:hover {
 
 .service-card {
   background: var(--color-bg);
+  border: 1px solid #a9c98c;
   border-radius: 18px;
   padding: 34px 30px;
   display: flex;
@@ -526,39 +520,74 @@ a:hover {
   line-height: 1.9;
 }
 
-/* ===== Photo placeholders ===== */
-.photo-placeholder {
-  border: 2px dashed var(--color-dashed);
+/* ===== Photos ===== */
+.photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
   border-radius: 16px;
-  background: var(--color-bg-soft);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 24px;
-  text-align: center;
 }
 
-.photo-placeholder-note {
-  font-weight: 700;
-  font-size: 15px;
-}
-
-.photo-placeholder-size {
-  color: #767676;
-  font-size: 13px;
-}
-
-.photo-placeholder-wide {
-  padding: 30px;
-}
-
-.photo-placeholder-4x3 {
+.photo-4x3 {
   aspect-ratio: 4 / 3;
 }
 
-.photo-placeholder-square {
+.photo-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-corner-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.photo-fade-corners-main {
+  mask-image: radial-gradient(ellipse 140% 140% at 100% 100%, black 65%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 140% 140% at 100% 100%, black 65%, transparent 100%);
+}
+
+.photo-fade-corners-inset {
+  mask-image: radial-gradient(ellipse 140% 140% at 0% 0%, black 65%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 140% 140% at 0% 0%, black 65%, transparent 100%);
+}
+
+.philosophy-text-width {
+  flex: 0 1 612px;
+}
+
+.philosophy-photo-stack {
+  position: relative;
+}
+
+.philosophy-photo-stack-small {
+  flex: 0 1 380px;
+  align-self: flex-start;
+}
+
+.philosophy-photo-main {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-top: -40px;
+  margin-left: -35px;
+}
+
+.philosophy-photo-inset {
+  position: absolute;
+  z-index: 1;
+  right: -110px;
+  bottom: -170px;
+  width: 50%;
+  aspect-ratio: 3 / 4;
+}
+
+.photo-square {
   aspect-ratio: 1 / 1;
 }
 
@@ -570,7 +599,7 @@ a:hover {
   border-radius: 16px;
 }
 
-.photo-placeholder-round {
+.photo-round {
   width: 220px;
   height: 220px;
   border-radius: 999px;
@@ -588,6 +617,14 @@ a:hover {
   display: flex;
   gap: 14px;
   align-items: flex-start;
+}
+
+.access-row-center {
+  align-items: center;
+}
+
+.access-row-icon-nudge {
+  margin-top: 4px;
 }
 
 .access-tel {

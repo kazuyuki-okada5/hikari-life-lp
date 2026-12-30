@@ -7,21 +7,11 @@ const headingLine2 = '　　' + hero.heading.text.slice(headingBreakPoint)
 export default function Hero({ onNavigate }) {
   return (
     <section id="about" className="hero">
+      <img src={hero.photo1.src} alt={hero.photo1.alt} className="hero-bg-photo" />
       <div className="hero-bg-gradient" />
       <div className="hero-bg-fade" />
 
       <div className="hero-inner">
-        <div className="hero-photo-chip">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8FBF6B" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 8h3l2-2h6l2 2h3v11H4z" />
-            <circle cx="12" cy="13" r="3.4" />
-          </svg>
-          <div>
-            <div className="hero-photo-chip-title">{hero.photo1.note}</div>
-            <div className="hero-photo-chip-size">{hero.photo1.size}</div>
-          </div>
-        </div>
-
         <div className="hero-content">
           <div className="opening-badge">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

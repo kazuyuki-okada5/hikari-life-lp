@@ -1,5 +1,4 @@
 import { access } from '../data/content.js'
-import PhotoPlaceholder from './PhotoPlaceholder.jsx'
 
 const mapQuery = access.address.replace(/^〒[\d-]+\s*/, '')
 
@@ -12,7 +11,7 @@ export default function Access() {
           <h2 className="h2">アクセス</h2>
 
           <div className="access-list">
-            <div className="access-row">
+            <div className="access-row access-row-center">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B8348" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 21s7-6.6 7-11.5A7 7 0 0 0 5 9.5C5 14.4 12 21 12 21z" />
                 <circle cx="12" cy="9.5" r="2.4" />
@@ -27,7 +26,7 @@ export default function Access() {
               <div className="access-tel-text">TEL：{access.tel}</div>
             </a>
 
-            <div className="access-row">
+            <div className="access-row access-row-center">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B8348" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
                 <path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5" />
@@ -36,7 +35,7 @@ export default function Access() {
             </div>
 
             <div className="access-row">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B8348" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B8348" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="access-row-icon-nudge">
                 <circle cx="12" cy="12" r="8.5" />
                 <path d="M12 7v5l3.5 2" />
               </svg>
@@ -54,7 +53,7 @@ export default function Access() {
             </div>
 
             <div className="access-row">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B8348" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B8348" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="access-row-icon-nudge">
                 <path d="M9 3 3.5 5v15L9 18l6 2 5.5-2V3L15 5 9 3z" />
                 <path d="M9 3v15M15 5v15" />
               </svg>
@@ -72,7 +71,7 @@ export default function Access() {
             </div>
           </div>
 
-          <PhotoPlaceholder note={access.photo5.note} size={access.photo5.size} className="photo-placeholder-4x3" style={{ marginTop: '8px' }} />
+          <img src={access.photo5.src} alt={access.photo5.alt} className="photo photo-4x3" style={{ marginTop: '8px' }} />
         </div>
 
         <div className="two-col-photo">

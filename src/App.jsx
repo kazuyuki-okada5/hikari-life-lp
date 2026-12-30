@@ -10,6 +10,7 @@ import MedicalPartners from './components/MedicalPartners.jsx';
 import Access from './components/Access.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
+
 import { useCurtainNav } from './hooks/useCurtainNav.js';
 
 export default function App() {

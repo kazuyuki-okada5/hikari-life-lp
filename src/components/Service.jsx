@@ -1,6 +1,5 @@
 import { service } from '../data/content.js'
 import StatusTag from './StatusTag.jsx'
-import PhotoPlaceholder from './PhotoPlaceholder.jsx'
 import { ServiceIcon } from './icons.jsx'
 
 export default function Service() {
@@ -23,8 +22,6 @@ export default function Service() {
             </div>
           ))}
         </div>
-
-        <PhotoPlaceholder note={service.photo2.note} size={service.photo2.size} className="photo-placeholder-wide" />
       </div>
     </section>
   )

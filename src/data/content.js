@@ -25,9 +25,9 @@ export const brand = {
 
 export const hero = {
   photo1: {
-    status: 'pending',
-    note: '写真1：セクション全体の背景写真（風景写真）',
-    size: '推奨サイズ：1920×1080px以上（横長・背景として敷きます）',
+    status: 'final',
+    src: '/images/hero-myogi.jpg',
+    alt: '妙義山',
   },
   eyebrow: 'HOME-VISIT NURSING',
   openingNotice: '2027.4.1 OPEN予定',
@@ -54,9 +54,9 @@ export const service = {
     text: 'お一人おひとりの状態に合わせた、専門的な看護を提供します。',
   },
   photo2: {
-    status: 'pending',
-    note: '写真2：訪問看護の様子（バイタルチェックや会話をしているシーンなど）',
-    size: '推奨サイズ：1200×800px',
+    status: 'final',
+    src: '/images/service-visit.jpg',
+    alt: '訪問看護の様子',
   },
   items: [
     {
@@ -92,9 +92,9 @@ export const service = {
 
 export const philosophy = {
   photo3: {
-    status: 'pending',
-    note: '写真3：自然の中で手を取り合う様子など、理念が伝わる象徴的な1枚',
-    size: '推奨サイズ：1200×800px',
+    status: 'final',
+    src: '/images/philosophy-backview.jpg',
+    alt: '後ろ姿',
   },
   tag: '文字8',
   status: 'final',
@@ -109,9 +109,9 @@ export const philosophy = {
 
 export const greeting = {
   photo4: {
-    status: 'pending',
-    note: '写真4：代表者の顔写真',
-    size: '推奨サイズ：500×500px（正方形）',
+    status: 'final',
+    src: '/images/greeting-nakazawa.png',
+    alt: '代表 中澤',
   },
   tag: '文字9',
   status: 'final',
@@ -143,9 +143,9 @@ export const staff = {
   members: [
     {
       photo: {
-        status: 'pending',
-        note: '写真6：スタッフ（樋口さん）の顔写真',
-        size: '推奨サイズ：500×500px（正方形）',
+        status: 'final',
+        src: '/images/staff-higuchi.png',
+        alt: 'スタッフ 樋口',
       },
       role: '　副管理者　看護師　樋口 美香',
       paragraphs: [
@@ -194,9 +194,9 @@ export const access = {
     'お気軽にご相談ください。',
   ],
   photo5: {
-    status: 'pending',
-    note: '写真5：事業所の外観',
-    size: '推奨サイズ：800×600px',
+    status: 'final',
+    src: '/images/access-office.jpg',
+    alt: '事業所の外観',
   },
 }
 

@@ -1,5 +1,4 @@
 import { greeting, brand } from '../data/content.js'
-import PhotoPlaceholder from './PhotoPlaceholder.jsx'
 
 export default function Greeting() {
   return (
@@ -12,7 +11,7 @@ export default function Greeting() {
 
       <div className="section-inner two-col two-col-start" style={{ marginTop: '64px' }}>
         <div className="two-col-photo two-col-photo-fixed">
-          <PhotoPlaceholder note={greeting.photo4.note} size={greeting.photo4.size} className="photo-placeholder-round" />
+          <img src={greeting.photo4.src} alt={greeting.photo4.alt} className="photo photo-round" />
         </div>
         <div className="two-col-text">
           {greeting.paragraphs.map((block, i) => (
