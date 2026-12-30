@@ -832,7 +832,6 @@ a:hover {
   }
 
   .philosophy-photo-inset {
-    right: 0;
-    bottom: -40px;
+    display: none;
   }
 }
