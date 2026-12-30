@@ -110,7 +110,7 @@ export const philosophy = {
 export const greeting = {
   photo4: {
     status: 'final',
-    src: '/images/greeting-nakazawa.png',
+    src: '/images/greeting-nakazawa.jpg',
     alt: '代表 中澤',
   },
   tag: '文字9',
@@ -144,7 +144,7 @@ export const staff = {
     {
       photo: {
         status: 'final',
-        src: '/images/staff-higuchi.png',
+        src: '/images/staff-higuchi.jpg',
         alt: 'スタッフ 樋口',
       },
       role: '　副管理者　看護師　樋口 美香',
